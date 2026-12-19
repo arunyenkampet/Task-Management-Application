@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Planner</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>✦ My Planner</h2>
+        <p class="side-label">MENU</p>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('today', this)">☀ Today</button>
+            <button class="nav-btn" onclick="showSection('week', this)">▦ Weekly Schedule</button>
+            <button class="nav-btn" onclick="showSection('history', this)">◷ History</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay consistent.</p>
+            <small>One day at a time ✨</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="greeting">Good day!</h1>
+                <p id="currentDate"></p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark mode</button>
+                <button class="reminder-btn" onclick="enableReminders()">🔔 Enable reminders</button>
+            </div>
+        </header>
+
+        <!-- TODAY -->
+
+        <section id="today" class="section">
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total activities</span>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Current streak 🔥</span>
+                    <h2 id="streak">0 days</h2>
+                </div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-heading">
+                    <div>
+                        <h3>Daily progress</h3>
+                        <p>Keep moving towards your goals.</p>
+                    </div>
+                    <h2 id="progressText">0%</h2>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Today's timetable</h2>
+                    <p>Your activities for today</p>
+                </div>
+
+                <button class="add-btn" onclick="openForm()">+ Add activity</button>
+            </div>
+
+            <!-- ACTIVITY FORM -->
+
+            <div id="activityForm" class="form-card hidden">
+                <h3 id="formTitle">Add new activity</h3>
+
+                <form id="taskForm">
+                    <label for="title">Activity name</label>
+                    <input id="title" type="text" placeholder="Example: Learn Python" required>
+
+                    <label for="activityDate">Date</label>
+                    <input id="activityDate" type="date" required>
+
+                    <label for="activityTime">Time</label>
+                    <input id="activityTime" type="time" required>
+
+                    <label for="repeatType">Repeat</label>
+                    <select id="repeatType">
+                        <option value="none">Does not repeat</option>
+                        <option value="daily">Every day</option>
+                        <option value="weekly">Every week</option>
+                    </select>
+
+                    <label for="notes">Notes / Goals</label>
+                    <textarea id="notes" placeholder="What do you want to achieve?"></textarea>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeForm()">Cancel</button>
+                        <button type="submit" class="add-btn">Save activity</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </section>
+
+        <!-- WEEKLY SCHEDULE -->
+
+        <section id="week" class="section hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Weekly timetable</h2>
+                    <p>View all your activities this week.</p>
+                </div>
+
+                <button class="add-btn" onclick="openForm()">+ Add activity</button>
+            </div>
+
+            <div class="week-navigation">
+                <button onclick="changeWeek(-7)">← Previous</button>
+                <h3 id="weekTitle"></h3>
+                <button onclick="changeWeek(7)">Next →</button>
+            </div>
+
+            <div id="weekList" class="week-list"></div>
+        </section>
+
+        <!-- HISTORY -->
+
+        <section id="history" class="section hidden">
+            <h2>Activity history</h2>
+            <p>Review your daily performance.</p>
+            <div id="historyList" class="history-list"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ACHIEVEMENT POPUP -->
+
+<div id="achievementToast" class="achievement-toast" role="status" aria-live="polite">
+    <div class="achievement-icon">🏆</div>
+    <div>
+        <strong id="achievementTitle">Great job!</strong>
+        <p id="achievementMessage">You completed an activity!</p>
+    </div>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
